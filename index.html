@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1020">
+<title>PHONE LAB — Mobile Builder</title>
+<style>
+:root{--bg:#090f1d;--panel:#111b2d;--panel2:#17243a;--line:#2b3b55;--txt:#f5f7fc;--muted:#9aaac1;--mint:#65e2c2;--blue:#7ca8ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:100px}
+header{position:sticky;top:0;z-index:10;background:#0b1322ed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:950;letter-spacing:1.8px;font-size:19px}.logo span{color:var(--mint)}.status{font-size:10px;color:var(--mint);border:1px solid #32685f;padding:5px 9px;border-radius:20px}
+main{max-width:680px;margin:auto;padding:17px 13px 24px}.intro{margin:4px 3px 16px}.intro h1{font-size:25px;line-height:1.2;margin:0 0 6px}.intro p{font-size:12px;color:var(--muted);margin:0}
+.preview{border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at 50% 40%,#2a466b,#14233a 48%,#101a2b 78%);padding:17px 15px 14px;position:relative;overflow:hidden}
+.preview-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#d8e5f7}.preview-top span:last-child{color:var(--mint)}
+.device-stage{height:208px;display:flex;align-items:center;justify-content:center;gap:18px}
+.device{width:105px;height:190px;border:4px solid #c0cad8;border-radius:24px;background:#0b1321;position:relative;box-shadow:0 18px 35px #0008;overflow:hidden}
+.device:before{content:"";position:absolute;z-index:2;top:5px;left:50%;transform:translateX(-50%);width:38px;height:10px;border-radius:12px;background:#02060c}
+.wallpaper{position:absolute;inset:0;background:linear-gradient(145deg,#23456a,#15243d 55%,#387d82);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.wallpaper:after{content:"";width:55px;height:55px;border-radius:50%;background:linear-gradient(135deg,var(--mint),var(--blue));box-shadow:0 0 28px #65e2c288}
+.wallpaper b{font-size:9px;letter-spacing:1px}.wallpaper small{font-size:6px;color:#d7e6f7}
+.back{background:linear-gradient(145deg,#34445b,#121c2c)}.camera{position:absolute;top:10px;left:9px;width:35px;height:58px;border-radius:11px;background:#080d17;border:1px solid #697b94;padding:5px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.lens{border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8dcff,#27446b 38%,#03070d 75%);border:1px solid #879ab2}
+.backmark{position:absolute;bottom:38px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:2px;color:#cbd7e6}
+.preview-caption{text-align:center;font-size:10px;color:#c1d0e5}
+.quick-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0 18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 8px;text-align:center;min-width:0}
+.stat small{display:block;color:var(--muted);font-size:9px}.stat strong{display:block;font-size:16px;margin-top:3px;white-space:nowrap}.mint{color:var(--mint)}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:17px;margin:11px 0;overflow:hidden}
+.section-head{padding:14px 14px 11px;display:flex;align-items:center;justify-content:space-between}.section-head b{font-size:14px}.section-head small{font-size:10px;color:var(--muted)}
+.fields{padding:0 13px 14px;display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.field{min-width:0}.field label{display:block;font-size:11px;color:#bdc9dc;margin:0 0 6px}
+select{appearance:none;width:100%;min-height:44px;border:1px solid #354762;border-radius:11px;background:#0b1424;color:var(--txt);padding:10px 28px 10px 10px;font:inherit;font-size:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aaac1' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+select:focus{outline:1px solid var(--mint);border-color:var(--mint)}
+.result{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-top:13px}
+.result h2{font-size:15px;margin:0 0 10px}.result ul{margin:0;padding-left:18px;color:#c4d0e1;font-size:11px;line-height:1.9}
+.rating{height:7px;background:#293951;border-radius:20px;margin-top:7px;overflow:hidden}.rating i{display:block;height:100%;width:80%;background:linear-gradient(90deg,var(--mint),var(--blue));border-radius:20px}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#0b1322f2;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 13px calc(9px + env(safe-area-inset-bottom));}
+.bottom-inner{max-width:680px;margin:auto;display:flex;align-items:center;gap:10px}
+.total{flex:1;min-width:0}.total small{display:block;color:var(--muted);font-size:9px}.total strong{font-size:19px;color:var(--mint)}
+.btn{border:0;border-radius:12px;min-height:43px;padding:0 14px;font:inherit;font-size:12px;font-weight:800;background:var(--mint);color:#061611;cursor:pointer}.btn.alt{background:#263852;color:#f3f7ff;border:1px solid #405574}
+.nav{display:flex;justify-content:space-around;gap:4px;padding:9px 0 0;max-width:680px;margin:auto}.nav a{color:#9eacc1;text-decoration:none;font-size:9px;text-align:center;flex:1}.nav a span{display:block;font-size:16px;margin-bottom:2px}
+.note{font-size:10px;color:#8293aa;line-height:1.6;padding:10px 3px 20px}
+@media(min-width:650px){main{padding-top:24px}.intro h1{font-size:32px}.device-stage{height:240px}.device{transform:scale(1.12)}.fields{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:360px){.fields{grid-template-columns:1fr}.quick-stats{gap:5px}.stat strong{font-size:14px}.btn{padding:0 10px}}
+</style></head>
+<body>
+<header><div class="logo">PHONE<span>LAB</span></div><div class="status">● MOBILE BUILDER</div></header>
+<main>
+<div class="intro"><h1>ออกแบบมือถือในแบบของคุณ</h1><p>เลือกสเปกได้เอง พร้อมดูตัวอย่าง ราคา และคะแนนทันที</p></div>
+<section class="preview" id="preview">
+<div class="preview-top"><span>LIVE PREVIEW · ตัวอย่างเครื่อง</span><span>● อัปเดตอัตโนมัติ</span></div>
+<div class="device-stage"><div class="device"><div class="wallpaper"><b>PHONE LAB</b><small>YOUR STYLE</small></div></div><div class="device back" id="backPhone"><div class="camera"><i class="lens"></i><i class="lens"></i><i class="lens"></i><i class="lens"></i></div><div class="backmark">PHONE LAB</div></div></div>
+<div class="preview-caption">ภาพจำลองด้านหน้าและด้านหลัง · ปรับตามสีที่เลือก</div>
+</section>
+<div class="quick-stats">
+<div class="stat"><small>ราคาประเมิน</small><strong class="mint" id="price">฿18,990</strong></div>
+<div class="stat"><small>คะแนนรวม</small><strong id="score">82/100</strong></div>
+<div class="stat"><small>ประสิทธิภาพ</small><strong id="perf">80/100</strong></div>
+</div>
+<div class="section" id="design"><div class="section-head"><b>🎨 01 · ดีไซน์ภายนอก</b><small>สี · วัสดุ · หน้าจอ</small></div><div class="fields">
+<div class="field"><label>สีตัวเครื่อง</label><select id="color"><option value="0">Graphite Black</option><option value="300">Titanium Silver</option><option value="500">Ocean Blue</option><option value="500">Aurora Purple</option><option value="700">Pearl White</option></select></div>
+<div class="field"><label>วัสดุฝาหลัง</label><select id="material"><option value="0">Gorilla Glass</option><option value="800">กระจกด้าน +฿800</option><option value="1500">เซรามิก +฿1,500</option><option value="2200">ไทเทเนียม +฿2,200</option></select></div>
+<div class="field"><label>ขนาดหน้าจอ</label><select id="size"><option value="0">6.1 นิ้ว</option><option value="900">6.3 นิ้ว +฿900</option><option value="1800">6.7 นิ้ว +฿1,800</option><option value="2600">6.9 นิ้ว +฿2,600</option></select></div>
+<div class="field"><label>ชนิดหน้าจอ</label><select id="display"><option value="0" data-score="78">OLED 120Hz</option><option value="2500" data-score="90">LTPO AMOLED 144Hz +฿2,500</option><option value="4200" data-score="96">QHD+ LTPO +฿4,200</option></select></div>
+</div></div>
+<div class="section" id="performance"><div class="section-head"><b>⚡ 02 · ประสิทธิภาพ</b><small>ชิป · RAM · ROM</small></div><div class="fields">
+<div class="field"><label>ชิปประมวลผล</label><select id="chip"><option value="0" data-score="70">Performance Gen 2</option><option value="4500" data-score="84">Performance Gen 3 +฿4,500</option><option value="8500" data-score="94">Flagship X Elite +฿8,500</option><option value="11000" data-score="98">Flagship X Ultra +฿11,000</option></select></div>
+<div class="field"><label>RAM</label><select id="ram"><option value="0" data-score="65">8 GB</option><option value="1800" data-score="78">12 GB +฿1,800</option><option value="3600" data-score="88">16 GB +฿3,600</option><option value="6200" data-score="96">24 GB +฿6,200</option></select></div>
+<div class="field"><label>พื้นที่จัดเก็บ</label><select id="storage"><option value="0">256 GB</option><option value="1700">512 GB +฿1,700</option><option value="3900">1 TB +฿3,900</option><option value="7200">2 TB +฿7,200</option></select></div>
+<div class="field"><label>ระบบระบายความร้อน</label><select id="cooling"><option value="0">มาตรฐาน</option><option value="900">Vapor Chamber +฿900</option><option value="1800">Dual Vapor +฿1,800</option></select></div>
+</div></div>
+<div class="section" id="camera"><div class="section-head"><b>📷 03 · กล้อง</b><small>ภาพถ่าย · วิดีโอ</small></div><div class="fields">
+<div class="field"><label>กล้องหลัก</label><select id="maincam"><option value="0" data-score="70">50 MP OIS</option><option value="2200" data-score="82">50 MP 1-inch +฿2,200</option><option value="4800" data-score="95">200 MP Ultra +฿4,800</option></select></div>
+<div class="field"><label>กล้องซูม</label><select id="zoom"><option value="0">ไม่มีเลนส์ซูม</option><option value="1800">Telephoto 3x +฿1,800</option><option value="3500">Periscope 5x +฿3,500</option><option value="5200">Periscope 10x +฿5,200</option></select></div>
+<div class="field"><label>กล้องหน้า</label><select id="selfie"><option value="0">16 MP</option><option value="700">32 MP +฿700</option><option value="1500">50 MP +฿1,500</option></select></div>
+<div class="field"><label>วิดีโอสูงสุด</label><select id="video"><option value="0">4K 60fps</option><option value="1200">8K 30fps +฿1,200</option><option value="2200">8K 60fps +฿2,200</option></select></div>
+</div></div>
+<div class="section" id="battery"><div class="section-head"><b>🔋 04 · แบตเตอรี่และการเชื่อมต่อ</b><small>พลังงาน · เครือข่าย</small></div><div class="fields">
+<div class="field"><label>แบตเตอรี่</label><select id="bat"><option value="0">4,500 mAh</option><option value="600">5,000 mAh +฿600</option><option value="1300">5,500 mAh +฿1,300</option><option value="2100">6,000 mAh +฿2,100</option></select></div>
+<div class="field"><label>ชาร์จเร็ว</label><select id="charge"><option value="0">45W</option><option value="500">80W +฿500</option><option value="1100">120W +฿1,100</option><option value="1900">200W +฿1,900</option></select></div>
+<div class="field"><label>การเชื่อมต่อ</label><select id="connect"><option value="0">5G / Wi-Fi 6E / BT 5.3</option><option value="1200">5G / Wi-Fi 7 / BT 5.4 +฿1,200</option></select></div>
+<div class="field"><label>กันน้ำกันฝุ่น</label><select id="water"><option value="0">IP54</option><option value="700">IP67 +฿700</option><option value="1400">IP68 +฿1,400</option></select></div>
+</div></div>
+<div class="section" id="extras"><div class="section-head"><b>✨ 05 · ระบบและฟีเจอร์เสริม</b><small>ซอฟต์แวร์ · อุปกรณ์</small></div><div class="fields">
+<div class="field"><label>ระบบปฏิบัติการ</label><select id="os"><option value="0">Android-based OS</option><option value="500">Clean Android +฿500</option><option value="900">Custom Pro OS +฿900</option></select></div>
+<div class="field"><label>ระบบเสียง</label><select id="audio"><option value="0">Stereo Speaker</option><option value="600">Dolby Atmos +฿600</option></select></div>
+<div class="field"><label>ความปลอดภัย</label><select id="security"><option value="0">สแกนนิ้วบนหน้าจอ</option><option value="500">Ultrasonic +฿500</option><option value="900">Face Unlock 3D +฿900</option></select></div>
+<div class="field"><label>อุปกรณ์ในกล่อง</label><select id="box"><option value="0">สาย USB-C</option><option value="450">ชุดชาร์จ 65W +฿450</option><option value="900">ชุดชาร์จ 120W +฿900</option></select></div>
+</div></div>
+<div class="result" id="summary"><h2>📊 คะแนนและสรุปการออกแบบ</h2><div style="font-size:11px;color:#a9b8cc">คะแนนรวมโดยประมาณ</div><div class="rating"><i id="bar"></i></div><ul id="specs"></ul><h2 style="margin-top:13px">💡 วิเคราะห์การใช้งาน</h2><ul id="analysis"></ul></div>
+<p class="note">หมายเหตุ: ราคาและคะแนนเป็นข้อมูลจำลองสำหรับต้นแบบ ไม่ใช่ราคาจำหน่ายหรือผลทดสอบจริง และสเปกที่เลือกยังไม่ได้ตรวจสอบความเข้ากันได้ของฮาร์ดแวร์</p>
+</main>
+<div class="bottom"><div class="bottom-inner"><div class="total"><small>ราคารวมโดยประมาณ</small><strong id="stickyPrice">฿18,990</strong></div><button class="btn alt" onclick="resetAll()">รีเซ็ต</button><button class="btn" onclick="document.getElementById('summary').scrollIntoView({behavior:'smooth'})">ดูสรุป</button></div><nav class="nav"><a href="#preview"><span>📱</span>ตัวอย่าง</a><a href="#design"><span>🎨</span>ดีไซน์</a><a href="#performance"><span>⚡</span>สเปก</a><a href="#camera"><span>📷</span>กล้อง</a><a href="#summary"><span>📊</span>สรุป</a></nav></div>
+<script>
+const ids=['color','material','size','display','chip','ram','storage','cooling','maincam','zoom','selfie','video','bat','charge','connect','water','os','audio','security','box'];
+const titles={color:'สีเครื่อง',material:'วัสดุฝาหลัง',size:'ขนาดหน้าจอ',display:'ชนิดหน้าจอ',chip:'ชิปประมวลผล',ram:'RAM',storage:'พื้นที่จัดเก็บ',cooling:'ระบายความร้อน',maincam:'กล้องหลัก',zoom:'กล้องซูม',selfie:'กล้องหน้า',video:'วิดีโอ',bat:'แบตเตอรี่',charge:'ชาร์จเร็ว',connect:'การเชื่อมต่อ',water:'กันน้ำ',os:'ระบบปฏิบัติการ',audio:'ระบบเสียง',security:'ความปลอดภัย',box:'อุปกรณ์ในกล่อง'};
+function n(id){return +document.getElementById(id).value||0}
+function chosen(id){let s=document.getElementById(id);return s.options[s.selectedIndex].text}
+function dataScore(id,def){let s=document.getElementById(id);return +(s.options[s.selectedIndex].dataset.score||def)}
+function update(){
+ let price=18990+ids.reduce((sum,id)=>sum+n(id),0);
+ let performance=Math.round(dataScore('chip',70)*.55+dataScore('ram',65)*.3+Math.min(100,72+n('cooling')/180)*.15);
+ let camera=Math.round(dataScore('maincam',70)*.55+Math.min(100,70+n('zoom')/70)*.25+Math.min(100,70+n('selfie')/40)*.2);
+ let score=Math.round(performance*.38+camera*.27+dataScore('display',78)*.2+Math.min(100,70+n('bat')/100)*.15);
+ let money='฿'+price.toLocaleString('en-US');
+ document.getElementById('price').textContent=money;document.getElementById('stickyPrice').textContent=money;
+ document.getElementById('score').textContent=score+'/100';document.getElementById('perf').textContent=performance+'/100';document.getElementById('bar').style.width=score+'%';
+ document.getElementById('specs').innerHTML=ids.map(id=>`<li><b>${titles[id]}:</b> ${chosen(id)}</li>`).join('');
+ let notes=[];notes.push(performance>=90?'เหมาะกับเกมหนักและการทำงานหลายแอป':performance>=80?'เหมาะกับการใช้งานทั่วไปและเล่นเกมส่วนใหญ่':'เหมาะกับแอปประจำวันและการใช้งานทั่วไป');notes.push(camera>=90?'กล้องเด่น เหมาะกับการถ่ายภาพและซูม':'กล้องเหมาะกับภาพถ่ายทั่วไปและโซเชียล');if(n('bat')>=1300)notes.push('แบตเตอรี่ความจุสูง เหมาะกับการใช้งานต่อเนื่อง');if(n('storage')>=3900)notes.push('พื้นที่จัดเก็บขนาดใหญ่ เหมาะกับเกมและวิดีโอ');document.getElementById('analysis').innerHTML=notes.map(x=>`<li>${x}</li>`).join('');
+ const colors={'0':'#aeb9c8','300':'#d1d8e2','500':'#6b9edb','700':'#f0e9dc'};document.getElementById('backPhone').style.borderColor=colors[document.getElementById('color').value]||'#aeb9c8';
+}
+function resetAll(){ids.forEach(id=>document.getElementById(id).selectedIndex=0);update()}
+ids.forEach(id=>document.getElementById(id).addEventListener('change',update));update();
+</script></body></html>
